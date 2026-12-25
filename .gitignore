@@ -1,0 +1,29 @@
+# Proteus temporary and backup files
+*.pdsprj.*.workspace
+*.pdsbak
+Last Loaded *.pdsbak
+*.DBK
+*.SDI
+*.PWI
+Backup Of *.pdsprj
+Project Backups/
+
+# Compiled firmware / build outputs
+*.elf
+*.hex
+*.lst
+*.map
+*.o
+*.d
+build/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
