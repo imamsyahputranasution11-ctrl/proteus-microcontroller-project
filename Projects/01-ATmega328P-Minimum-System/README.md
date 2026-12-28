@@ -4,60 +4,79 @@
 
 ## Overview
 
-This project focuses on the design and simulation of an ATmega328P minimum system using Proteus 8 Professional.
+This project focuses on the design and simulation of an **ATmega328P minimum system** using Proteus 8 Professional. The schematic provides the essential hardware configuration required for the ATmega328P to operate and serves as a foundation for embedded systems and microcontroller applications.
 
-The minimum system provides the essential hardware configuration required for the ATmega328P microcontroller to operate properly and serves as a foundation for developing embedded systems and microcontroller-based applications.
+## Schematic
 
-## Project Objectives
-
-- Understand the basic architecture of the ATmega328P minimum system.
-- Design a microcontroller circuit using Proteus 8 Professional.
-- Configure the AVR firmware environment inside Proteus.
-- Test basic digital output control using an LED blink sketch.
+![ATmega328P Minimum System Schematic](Images/circuit-schematic.png)
 
 ## Development Environment
 
 | Parameter | Configuration |
 | --- | --- |
 | Design Software | Proteus 8 Professional |
-| Firmware Project | Create Firmware Project |
+| Firmware Project | Create Firmware Project (VSM Studio) |
 | Microcontroller Family | AVR |
-| Controller | ATmega328P |
+| Controller | ATmega328P (PDIP-28 package in schematic) |
 | Compiler | Arduino AVR (Proteus) |
 
-## Hardware Components
+## Bill of Materials (from Schematic)
 
-Typical minimum system components include:
+| Ref | Component | Value / Type | Connection |
+| --- | --- | --- | --- |
+| `U1` | ATmega328P | PDIP-28 | Main microcontroller |
+| `X1` | Crystal Oscillator | *Frequency not labeled* | `PB6/XTAL1` (pin 9) & `PB7/XTAL2` (pin 10) |
+| `C3`, `C4` | Ceramic Capacitor | `22pF` | Crystal load capacitors to `GND` |
+| `R1` | Resistor | `100kΩ` | Reset pull-up to `VCC` on `PC6/RESET` (pin 1) |
+| — | Push Button | Momentary *(no ref/label)* | Reset switch from pin 1 to `GND` |
+| `C1` | Capacitor | `100nF` | Decoupling capacitor on `AVCC` (pin 20) to `GND` |
+| `C2` | Capacitor | `100nF` | Decoupling capacitor on `AREF` (pin 21) to `GND` |
+| `R2` | Resistor | `220Ω` | Current-limiting resistor on `PB5/SCK` (pin 19) |
+| `D1` | LED | `LED-GREEN` | Output indicator connected to `GND` |
 
-- ATmega328P microcontroller
-- Crystal oscillator and load capacitors
-- Reset circuit
-- Power supply and decoupling capacitors
-- Indicator LED and current-limiting resistor
+> **Hardware design notes:**
+> - **Pin mapping:** Arduino `D13` (`PB5`) is **pin 19** on the **PDIP-28** package shown in the schematic (and **pin 17** on TQFP-32).
+> - **Hidden power pins:** `VCC` (pin 7) and `GND` (pins 8, 22) are hidden by default in Proteus. For physical PCB builds, add a `100nF` decoupling capacitor close to `VCC`/`GND`.
+> - **`AREF` & `R1` for real hardware:** On physical boards, keep `AREF` (pin 21) bypassed to `GND` via `100nF` rather than tied directly to `VCC` if internal voltage references may be used, and consider a `10kΩ` reset pull-up resistor (`R1`) for better noise immunity.
 
-*Refer to `Proteus/Sistem_minimum_atmega328p.pdsprj` for the exact implemented schematic.*
-
-## Current Project Structure
+## Project Structure
 
 ```text
 01-ATmega328P-Minimum-System/
 ├── Proteus/
-│   ├── Sistem_minimum_atmega328p.pdsprj
-│   └── main.ino
+│   └── Sistem_minimum_atmega328p.pdsprj
+├── Firmware/
+│   ├── Source_Code/
+│   │   └── main.ino
+│   └── Compiled/
+│       └── Debug.elf
+├── Images/
+│   ├── circuit-schematic.png
+│   ├── simulation-result.png
+│   └── source-code.png
 └── README.md
 ```
 
 ## Firmware
 
-The current firmware (`Proteus/main.ino`) blinks an LED connected to Arduino digital pin `13` (`PB5`) every 1 second.
+Source code: [`Firmware/Source_Code/main.ino`](Firmware/Source_Code/main.ino)  
+Compiled binary: [`Firmware/Compiled/Debug.elf`](Firmware/Compiled/Debug.elf)
 
-- `PB5` corresponds to **physical pin 17** on the TQFP-32 package (or **pin 19** on the PDIP-28 package).
+The sketch blinks the indicator LED on Arduino digital pin `13` (`PB5`, pin 19 on PDIP-28) with a **100 ms** on/off interval (`delay(100)`).
 
-## Simulation
+![Proteus Source Code Editor](Images/source-code.png)
 
-Open `Proteus/Sistem_minimum_atmega328p.pdsprj` in **Proteus 8 Professional** and run the simulation.
+## Simulation Result
 
-*(Schematic and simulation result screenshots are planned to be added in a future update.)*
+Running the simulation in **Proteus 8 Professional** shows the green LED (`D1`) blinking on `PB5` (screenshot captured while active at `00:00:03.600000`):
+
+![ATmega328P Proteus Simulation Result](Images/simulation-result.png)
+
+## How to Run
+
+1. Open `Proteus/Sistem_minimum_atmega328p.pdsprj` in **Proteus 8 Professional**.
+2. Inspect or edit `Firmware/Source_Code/main.ino` (or load `Firmware/Compiled/Debug.elf` in the microcontroller properties).
+3. Click **Run Simulation** to observe the LED blinking on `PB5` (`D1`).
 
 ## Future Development
 

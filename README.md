@@ -6,7 +6,7 @@ A collection of microcontroller circuit design and simulation projects built wit
 
 | # | Project | Microcontroller | Description |
 | --- | --- | --- | --- |
-| 01 | [ATmega328P Minimum System](Projects/01-ATmega328P-Minimum-System/) | ATmega328P (AVR) | Minimum system schematic and basic LED blink firmware in Proteus |
+| 01 | [ATmega328P Minimum System](Projects/01-ATmega328P-Minimum-System/) | ATmega328P (AVR) | Minimum system schematic, simulation, and LED blink firmware in Proteus |
 
 ## Repository Structure
 
@@ -16,8 +16,16 @@ proteus-microcontroller-project/
 │   ├── README.md
 │   └── 01-ATmega328P-Minimum-System/
 │       ├── Proteus/
-│       │   ├── Sistem_minimum_atmega328p.pdsprj
-│       │   └── main.ino
+│       │   └── Sistem_minimum_atmega328p.pdsprj
+│       ├── Firmware/
+│       │   ├── Source_Code/
+│       │   │   └── main.ino
+│       │   └── Compiled/
+│       │       └── Debug.elf
+│       ├── Images/
+│       │   ├── circuit-schematic.png
+│       │   ├── simulation-result.png
+│       │   └── source-code.png
 │       └── README.md
 ├── .gitignore
 ├── LICENSE

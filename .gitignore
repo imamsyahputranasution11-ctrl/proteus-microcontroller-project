@@ -8,9 +8,11 @@ Last Loaded *.pdsbak
 Backup Of *.pdsprj
 Project Backups/
 
-# Compiled firmware / build outputs
+# Compiled firmware / build outputs (allow intentionally committed project binaries)
 *.elf
 *.hex
+!Projects/**/Firmware/Compiled/*.elf
+!Projects/**/Firmware/Compiled/*.hex
 *.lst
 *.map
 *.o
