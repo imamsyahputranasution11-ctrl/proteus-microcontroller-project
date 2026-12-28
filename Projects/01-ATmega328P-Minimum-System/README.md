@@ -101,4 +101,4 @@ Running the simulation in **Proteus 8 Professional** shows the green LED (`D1`) 
 ## Author
 
 **Imam Syahputra Nasution**  
-Electrical Engineering, Universitas Malikussaleh
+
