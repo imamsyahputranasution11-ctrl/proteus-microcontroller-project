@@ -8,7 +8,7 @@
 #pragma GCC push_options
 #pragma GCC optimize ("O1")
 
-const byte LED_PIN = 13;   // PB5, pin 17 (TQFP)
+const byte LED_PIN = 13;   // PB5, pin 19 (PDIP-28) / pin 17 (TQFP-32)
 
 void setup () {
   pinMode(LED_PIN, OUTPUT);
